@@ -5,7 +5,7 @@
     <title>John Yucel – Personal Website</title>
     <meta
       name="description"
-      content="My name is John Yucel, I’m a recent graduate from Virginia Tech and I'm an learning more about networking and technology as I progress in my career."
+      content="John Yucel is a Virginia Tech graduate working toward a career in systems engineering. See his home lab, networking and self-hosting projects."
     />
 
     <link rel="icon" type="image/png" href="/icon/32x32.png" />
@@ -31,8 +31,8 @@
     <meta property="og:url" content="https://johnyucel.net/" />
     <meta property="og:image" content="https://edh.dev/icon/og-img1.png" />
     <meta
-      name="og:description"
-      content="My name is John Yucel, I’m a recent graduate from Virginia Tech and I'm an learning more about networking and technology as I progress in my career."
+      property="og:description"
+      content="John Yucel is a Virginia Tech graduate working toward a career in systems engineering. See his home lab, networking and self-hosting projects."
     />
     <link rel="manifest" href="/manifest.json" />
     <script type="module" src="/src/main.ts"></script>
@@ -109,53 +109,95 @@
       <section>
         <h1 id="aboutMe">Hello!</h1>
         <p>
-          I'm John Yucel — a Virginia Tech graduate passionate about
-          networking, systems, and all things tech.
+          I'm John Yucel, a Virginia Tech graduate working toward a career in
+          systems engineering. Right now I'm focused on my home lab: setting up
+          servers, running my own services, and learning more about networking.
         </p>
         <p>
-          This site is built on an original design by
-          <a href="https://edh.dev" target="_blank">Ed Hinrichsen</a>, which
-          I've customized extensively: the color scheme, the WebGL scene, the
-          terminal content, and all the projects you'll find below are my own.
-        </p>
-        <p>
-          I'm currently focused on home lab work and growing toward a career
-          in systems engineering. This site is where I document what I build.
+          This site is where I document what I build. The original design is by
+          <a href="https://edh.dev" target="_blank">Ed Hinrichsen</a>, and I'm
+          making it my own as I learn how it works.
         </p>
       </section>
 
       <section>
         <h1 id="projects">Projects</h1>
         <hr />
-        <h2>ProxMox Home Server</h2>
+
+        <h2>Proxmox Home Server</h2>
         <h3>2025</h3>
         <ul class="skills">
-          <li>ProxMox</li>
+          <li>Proxmox</li>
           <li>Debian</li>
           <li>Ubuntu</li>
-          <li>Sql</li>
+          <li>SQL</li>
           <li>AI</li>
           <li>Networking</li>
         </ul>
         <p>
-          I recently built a home server using ProxMox. I'm still testing and
-          working with it to see what I can do. I've tried to create some LXC's
-          like OpenWebUI and PiHole. I'm also working on a few other projects
-          like the *Arr Stack and more. I'll go into more further down the page
-          as I add more to it.
+          The base of my home lab. This server runs
+          <a href="https://www.proxmox.com/en/" target="_blank">Proxmox</a>, a
+          platform that lets one physical machine host many separate virtual
+          machines and containers. That lets me test one thing at a time without
+          affecting everything else.
         </p>
-        <p><a href="https://www.proxmox.com/en/">More info on ProxMox</a></p>
+        <p>
+          So far I've experimented with containers for Open WebUI, a
+          browser-based chat interface for AI models, and Pi-hole, which blocks
+          ads for a whole network. The server also hosts the *Arr stack and
+          Minecraft server below.
+        </p>
         <br />
         <div class="image">
           <img
-            src="/src/img/pagebuddy1.png"
+            src="/src/img/proxmox-dashboard.png"
             width="100%"
-            alt="Page Buddy screenshot"
+            alt="Proxmox dashboard showing my home server's containers, CPU and memory usage"
             loading="lazy"
             style="aspect-ratio: 1916 / 907"
           />
         </div>
         <hr />
+
+        <h2>*Arr Stack</h2>
+        <h3>2025 – WIP</h3>
+        <ul class="skills">
+          <li>Ubuntu</li>
+          <li>VM</li>
+          <li>Docker</li>
+          <li>Bash</li>
+          <li>Proxmox</li>
+        </ul>
+        <p>
+          The *Arr stack is a family of open-source apps that work together to
+          organize a media library. I'm setting it up with Docker in an Ubuntu
+          virtual machine on my Proxmox server.
+        </p>
+        <hr />
+
+        <h2>Minecraft Server</h2>
+        <h3>2024 – Now</h3>
+        <ul class="skills">
+          <li>Linux</li>
+          <li>Networking</li>
+          <li>playit.gg</li>
+          <li>Proxmox</li>
+          <li>Java</li>
+        </ul>
+        <p>
+          An always-on Minecraft Java Edition survival world for my friends,
+          hosted in a lightweight Debian container on my home server.
+        </p>
+        <p>
+          Friends connect through
+          <a href="https://playit.gg" target="_blank">playit.gg</a>, a tunneling
+          service that gives the server a public address. I don't have to open
+          ports on my router or share my home IP. Setting it up taught me a lot
+          about server management, tunneling, and keeping services alive inside
+          containers.
+        </p>
+        <hr />
+
         <h2>This Website</h2>
         <h3>Now</h3>
         <ul class="skills">
@@ -165,119 +207,20 @@
           <li>Web Dev</li>
         </ul>
         <p>
-          I have never coded in TypeScript, HTML, or CSS before. There is also
-          WebGL. Ed is a very smart guy. I've just starting messing around with
-          the colors and the code but I want to be able to make the WebGL look
-          different. This is how I always wanted my website to look and it's crazy
-          I found it.
-        </p>
-        <hr />
-        <h2>*Arr Stack</h2>
-        <h3>2025</h3>
-        <ul class="skills">
-          <li>Ubuntu</li>
-          <li>VM</li>
-          <li>Docker</li>
-          <li>Bash</li>
-          <li>ProxMox</li>
-        </ul>
-        <p>An early version of Page Buddy.</p>
-        <p>
-          WIP
-          
-          
-        </p>
-        <button
-          class="collapse-btn btn"
-          collapsed="true"
-          onclick="this.setAttribute('collapsed', this.getAttribute('collapsed') === 'true'? 'false' : 'true')"
-        >
-          more...
-        </button>
-
-        <div class="collapse-body">
-          <p>
-            WIP
-          </p>
-          <p>
-            WIP
-          </p>
-        </div>
-        <hr />
-
-        <h2>Minecraft Server</h2>
-        <h3>2024–Now</h3>
-        <ul class="skills">
-          <li>Linux</li>
-          <li>Networking</li>
-          <li>playit.gg</li>
-          <li>ProxMox</li>
-          <li>Java</li>
-        </ul>
-        <p>
-          I run a private Minecraft Java Edition server for friends, hosted
-          inside a lightweight Debian container on my ProxMox home server. Rather
-          than exposing my home IP or dealing with port forwarding, I use
-          <a href="https://playit.gg" target="_blank">playit.gg</a> — a free
-          tunneling service that provides a clean public address friends can
-          connect to directly, while keeping my home network private.
+          A 3D retro computer with a working terminal, built on Ed Hinrichsen's
+          open-source design. I had never worked with TypeScript, HTML, CSS or
+          WebGL before, so I'm learning them by changing a real project.
         </p>
         <p>
-          The server is always-on and runs a survival world. Setting it up taught
-          me a lot about server management, tunneling, and keeping services alive
-          inside containers.
-        </p>
-        <div class="image">
-          <!-- TODO: drop your own Minecraft screenshot into /src/img/ and update the src below -->
-          <img
-            src="/src/img/minecraft1.png"
-            width="100%"
-            alt="Minecraft server screenshot"
-            loading="lazy"
-            style="aspect-ratio: 16 / 9"
-          />
-        </div>
-        <hr />
-
-        <!-- TODO: replace placeholder project — swap title, year, tags, and description -->
-        <h2>New Project</h2>
-        <h3>2026</h3>
-        <ul class="skills">
-          <li>Tag 1</li>
-          <li>Tag 2</li>
-          <li>Tag 3</li>
-        </ul>
-        <p>
-          WIP — short description of what this project is, what problem it
-          solves, and what you learned building it.
-        </p>
-        <hr />
-
-        <!-- TODO: replace placeholder project — swap title, year, tags, and description -->
-        <h2>Another Project</h2>
-        <h3>2026</h3>
-        <ul class="skills">
-          <li>Tag 1</li>
-          <li>Tag 2</li>
-          <li>Tag 3</li>
-        </ul>
-        <p>
-          WIP — short description of what this project is, what problem it
-          solves, and what you learned building it.
-        </p>
-        <hr />
-
-        <p>
-          This represents just a small selection of the projects I have worked
-          on over the years. I have many more pieces of personal, university and
-          design work.
+          I started with the colors and the content. Next, I want to change how
+          the 3D scene itself looks.
         </p>
       </section>
 
       <section>
         <h1 id="contact">Contact</h1>
         <p style="text-align: center">
-          Reach out on
+          Want to talk about a project or a role? Reach out on
           <a href="https://www.linkedin.com/in/johnyucel/"
             ><u><b>LinkedIn</b></u></a
           >
