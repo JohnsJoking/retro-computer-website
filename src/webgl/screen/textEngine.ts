@@ -43,7 +43,8 @@ const h3Font: FontInfo = (function () {
   return { font: undefined, size, height, width, leading, tracking };
 })();
 
-declare const screenWidth: number;
+// Usable width of the text area, in scene units. Text wraps past this.
+const screenWidth = 1.396;
 
 const paragraphFont: FontInfo = (function () {
   const size = 0.0275;
