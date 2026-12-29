@@ -19,6 +19,30 @@ function valMap(x: number, from: [number, number], to: [number, number]) {
   return y;
 }
 
+const BACKGROUND_COLOR = 0x4682b4;
+const CAMERA_FOV = 50;
+
+/**
+ * How far back the camera sits at the top of the page (start) and once the
+ * whole computer is in view (end). Narrow windows need more distance for the
+ * same content to fit across them.
+ */
+function getCameraDistances(width: number, height: number) {
+  const aspect = width / height;
+  const viewWidthPerUnit =
+    2 * Math.tan(THREE.MathUtils.degToRad(CAMERA_FOV / 2)) * aspect;
+
+  // The CRT is 2.66 wide and its glass sits about 0.25 in front of the origin
+  const fitScreen = 2.74 / viewWidthPerUnit + 0.25;
+  // Turned to the side, the keyboard corner reaches about 2.9 towards the camera
+  const fitComputer = 7.1 / viewWidthPerUnit + 2.9;
+
+  return {
+    start: Math.max(2.5, fitScreen),
+    end: Math.max(10, fitComputer),
+  };
+}
+
 let viewHeight = document.documentElement.clientHeight;
 let scroll = window.scrollY / document.documentElement.clientHeight;
 window.addEventListener(
@@ -55,10 +79,9 @@ export default function WebGL() {
     const sizes = {
       width: document.documentElement.clientWidth,
       height: window.innerHeight,
-      portraitOffset: valMap(
-        window.innerHeight / document.documentElement.clientWidth,
-        [0.75, 1.75],
-        [0, 2]
+      cameraDistances: getCameraDistances(
+        document.documentElement.clientWidth,
+        window.innerHeight
       ),
     };
 
@@ -66,14 +89,14 @@ export default function WebGL() {
     const scene = new THREE.Scene();
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
     scene.add(ambientLight);
-    scene.background = new THREE.Color(0x4682B4);
+    scene.background = new THREE.Color(BACKGROUND_COLOR);
 
     /**
      * Camera
      */
     // Base camera
     const camera = new THREE.PerspectiveCamera(
-      50,
+      CAMERA_FOV,
       sizes.width / sizes.height,
       0.1,
       100
@@ -87,7 +110,7 @@ export default function WebGL() {
     const controlProps = {
       computerHeight: 1.5,
       computerAngle: Math.PI * 0.2,
-      computerHorizontal: 0.5,
+      computerHorizontal: 0.65,
 
       minAzimuthAngleOffest: -Math.PI * 0.3,
       maxAzimuthAngleOffest: Math.PI * 0.3,
@@ -170,11 +193,7 @@ export default function WebGL() {
         sizes.width = document.documentElement.clientWidth;
         sizes.height = window.innerHeight;
         updateCanvasSize(sizes.width, sizes.height);
-        sizes.portraitOffset = valMap(
-          sizes.height / sizes.width,
-          [0.8, 1.8],
-          [0, 2.5]
-        );
+        sizes.cameraDistances = getCameraDistances(sizes.width, sizes.height);
       },
       { passive: true }
     );
@@ -210,6 +229,61 @@ export default function WebGL() {
       `,
     });
 
+    // Floor: the baked shadow, recoloured, over a soft pool of light that fades
+    // to the background colour before the plane ends so no edge is visible
+    const floorMaterial = new THREE.ShaderMaterial({
+      uniforms: {
+        map: { value: assists.bakeFloorTexture },
+        uBackground: { value: new THREE.Color(BACKGROUND_COLOR) },
+        uLight: { value: new THREE.Color(0x7fb6e2) },
+        uShadow: { value: new THREE.Color(0x14283a) },
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        // Brightness of the bake where nothing blocks the light
+        #define LIT 0.66
+
+        uniform sampler2D map;
+        uniform vec3 uBackground;
+        uniform vec3 uLight;
+        uniform vec3 uShadow;
+        varying vec2 vUv;
+
+        float shadowAt(vec2 uv, float blur) {
+          vec3 bake = texture2D(map, uv, blur).rgb;
+          float brightness = dot(bake, vec3(0.299, 0.587, 0.114));
+          return clamp(1.0 - brightness / LIT, 0.0, 1.0);
+        }
+
+        void main() {
+          // The baked shadow hugs the computer, so spread a blurred copy
+          // around it to ground the computer from further away
+          float soft = 0.0;
+          for (int i = 0; i < 12; i++) {
+            float angle = float(i) * 2.399963;
+            float radius = 0.08 * sqrt((float(i) + 0.5) / 12.0);
+            vec2 offset = radius * vec2(cos(angle), sin(angle));
+            soft += shadowAt(vUv + offset, 5.0) / 12.0;
+          }
+          float shadow = max(pow(shadowAt(vUv, 0.0), 0.7), smoothstep(0.0, 0.6, soft) * 0.85);
+
+          vec2 edge = min(vUv, 1.0 - vUv);
+          shadow *= smoothstep(0.03, 0.2, min(edge.x, edge.y));
+
+          float light = 1.0 - smoothstep(0.1, 0.5, distance(vUv, vec2(0.5)));
+
+          vec3 floorColor = mix(uBackground, uLight, light);
+          gl_FragColor = vec4(mix(floorColor, uShadow, shadow * 0.85), 1.0);
+        }
+      `,
+    });
+
     /**
      * Models
      */
@@ -227,9 +301,7 @@ export default function WebGL() {
     assists.keyboardMesh.material = computerMaterial;
     computerGroup.add(assists.keyboardMesh);
 
-    assists.shadowPlaneMesh.material = new THREE.MeshBasicMaterial({
-      color: 0x3d5060,
-    });
+    assists.shadowPlaneMesh.material = floorMaterial;
     computerGroup.add(assists.shadowPlaneMesh);
 
     computerGroup.position.x = controlProps.computerHorizontal;
@@ -254,7 +326,7 @@ export default function WebGL() {
       camera.position.z = valMap(
         scroll,
         [0, 1],
-        [-2.5 - sizes.portraitOffset, -10 - sizes.portraitOffset]
+        [-sizes.cameraDistances.start, -sizes.cameraDistances.end]
       );
 
       computerGroup.position.x = controlProps.computerHorizontal * zoomFac;
@@ -276,10 +348,6 @@ export default function WebGL() {
       camera.lookAt(new Vector3(0, 0, 0));
 
       canvas.style.opacity = `${valMap(scroll, [1.25, 1.75], [1, 0])}`;
-
-      if (sizes.portraitOffset > 0.5)
-        computerGroup.rotation.z = valMap(scroll, [0, 1], [-Math.PI / 2, 0]);
-      else computerGroup.rotation.z = 0;
 
       if (assists.crtMesh.morphTargetInfluences) {
         assists.crtMesh.morphTargetInfluences[0] = valMap(

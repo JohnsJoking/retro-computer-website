@@ -1,15 +1,15 @@
 # Retro Computer Personal Website
 
-https://edh.dev/ (formerly edwardh.io)
+https://johnyucel.net/
 
-This was a project I built for fun over one of my uni breaks, built in TypeScript and THREE.js, it contains a number of nifty features such as:
+John Yucel's personal website, customized from the [original design](https://github.com/edhinrichsen/retro-computer-website) by [Ed Hinrichsen](https://edh.dev). It is built in TypeScript and THREE.js, and its features include:
 - 3D retro computer that you can interact with
 - very simple UNIX shell implementation
 - files system implementation
 - markdown interpreter and renderer
 - text layout engine
 
-![Image of website](https://edh.dev/icon/og-img1.png)
+![Image of website](public/icon/og-image.png)
 
 ## Build Instructions 
 ``` bash
@@ -23,3 +23,6 @@ npm run dev
 npm run build
 ```
 
+## License
+
+MIT. The original copyright notice is in [LICENSE.MD](LICENSE.MD).
