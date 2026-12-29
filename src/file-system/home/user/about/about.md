@@ -4,8 +4,8 @@
 
 # Hi there
 
-My name is John Yucel. First off, I need to give all credit for this website to Ed Hinrichsen. I did not design this but I absolutelty love this website. I'm gonna try to build off his website to the best of my ability. He's extremely talented so it will definetly be hard.
+I'm John Yucel, a Virginia Tech graduate working toward a career in systems engineering. Right now I'm focused on my home lab: setting up servers, running my own services, and learning more about networking.
 
-Anyways, I'm a Virginia Tech Graduate, who likes playing around with all things tech. I'm trying my best to make a cool website to show off some of my personal projects.
+The original design and code for this site are by Ed Hinrichsen (edh.dev). I'm making it my own as I learn how it works.
 
-Type "cd ~/projects" then "ls" to see details of some of the projects I have worked on recently. Again, all credit to Ed Hinrichsen for the code and design.
+Type "cd ~/projects" then "ls" to see the projects I have been working on.
