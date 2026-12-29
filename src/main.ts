@@ -1,7 +1,9 @@
 import "./main.css";
 import WebGL from "./webgl";
+import Backdrop from "./backdrop";
 
 WebGL();
+Backdrop();
 
 const root = document.documentElement;
 
